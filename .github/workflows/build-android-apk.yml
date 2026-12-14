@@ -27,16 +27,19 @@ jobs:
           channel: stable
 
       - name: Create Android project
+        working-directory: apps/mobile
         run: flutter create --platforms=android --org zm.smartlearn .
 
       - name: Get dependencies
+        working-directory: apps/mobile
         run: flutter pub get
 
       - name: Build APK
+        working-directory: apps/mobile
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SmartLearn-Android-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
