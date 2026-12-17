@@ -273,39 +273,6 @@ form.addEventListener('submit', async function(event) {
 
 loadMaterials();
 </script>
-
-
-form.addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  const level = document.getElementById('level').value;
-  const subject = document.getElementById('subject').value;
-  const type = document.getElementById('type').value;
-  const title = document.getElementById('title').value;
-  const description = document.getElementById('description').value;
-
-  if (materials.querySelector('p')) {
-    materials.innerHTML = '';
-  }
-
-  const item = document.createElement('div');
-  item.className = 'material';
-
-  const heading = document.createElement('strong');
-  heading.textContent = title;
-
-  const details = document.createElement('p');
-  details.textContent = level + ' | ' + subject + ' | ' + type;
-
-  const content = document.createElement('p');
-  content.textContent = description;
-
-  item.append(heading, details, content);
-  materials.appendChild(item);
-
-  form.reset();
-  alert('Material added to this demo list!');
-});
 </script>
 
 </body>
