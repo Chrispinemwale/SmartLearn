@@ -196,7 +196,7 @@ loginForm.addEventListener('submit', async function(event) {
 // ADD LEARNING MATERIAL
 form.addEventListener('submit', async function(event) {
   event.preventDefault();
-
+alert('Upload button detected!');
   const submitButton = form.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = 'Uploading...';
