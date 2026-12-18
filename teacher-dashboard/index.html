@@ -228,7 +228,7 @@ alert("SUPABASE ERROR: " + error.message);
 
     if (item.file_path) {
       const link = document.createElement('a');
-      const { data: fileData } = supabaseClient.storage
+      const { data: fileData } = window.supabaseClient.storage
         .from('smartlearn-materials')
         .getPublicUrl(item.file_path);
 
