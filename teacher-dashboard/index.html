@@ -172,27 +172,43 @@ const form = document.getElementById('materialForm');
 const materials = document.getElementById('materials');
 const loginForm = document.getElementById('loginForm');
 
-loginForm.addEventListener('submit', async function(event) {
-  alert('Login button detected!');
-  event.preventDefault();
+document.addEventListener('DOMContentLoaded', function() {
 
-  const email = document.getElementById('loginEmail').value;
-  const password = document.getElementById('loginPassword').value;
+  const loginForm = document.getElementById('loginForm');
 
-  const { data, error } = await window.supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    alert('Login failed: ' + error.message);
+  if (!loginForm) {
+    console.error('Login form not found!');
     return;
   }
 
-  alert('Teacher login successful!');
-  loginForm.reset();
-  await loadMaterials();
-});
+  loginForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    alert('SmartLearn login system is working!');
+
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    const { data, error } =
+      await window.supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) {
+      alert('Login failed: ' + error.message);
+      return;
+    }
+
+    alert('Teacher login successful!');
+
+    loginForm.reset();
+
+    await loadMaterials();
+
+  });
+
 async function loadMaterials() {
 const { data, error } = await window.supabaseClient
     .from('learning_materials')
