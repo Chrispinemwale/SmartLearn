@@ -212,7 +212,21 @@ alert("SUPABASE ERROR: " + error.message);
     materials.textContent = 'No materials uploaded yet.';
     return;
   }
+data.forEach(material => {
+  const item = document.createElement('div');
 
+  item.className = 'material-card';
+
+  item.innerHTML = `
+    <h3>${material.title || 'Untitled Material'}</h3>
+    <p>${material.description || ''}</p>
+    <p>Grade: ${material.grade || 'Not specified'}</p>
+    <p>Subject: ${material.subject || 'Not specified'}</p>
+  `;
+
+  materials.appendChild(item);
+});
+}
   data.forEach(item => {
     const div = document.createElement('div');
     div.className = 'material';
