@@ -159,7 +159,7 @@ const form = document.getElementById('materialForm');
 const materials = document.getElementById('materials');
 
 async function loadMaterials() {
-  const { data, error } = await supabaseClient
+const { data, error } = await window.supabaseClient
     .from('learning_materials')
     .select('*')
     .order('created_at', { ascending: false });
