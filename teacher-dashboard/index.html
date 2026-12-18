@@ -214,7 +214,7 @@ form.addEventListener('submit', async function(event) {
 
   try {
     const { data: authData, error: authError } =
-      await supabaseClient.auth.getUser();
+      await window.supabaseClient.auth.getUser();
 
     if (authError || !authData.user) {
       alert('Please log in as a teacher first.');
@@ -238,14 +238,14 @@ form.addEventListener('submit', async function(event) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
       filePath = user.id + '/' + Date.now() + '-' + safeName;
 
-      const { error: uploadError } = await supabaseClient.storage
+      const { error: uploadError } = await window.supabaseClient.auth.getUser();
         .from('smartlearn-materials')
         .upload(filePath, file);
 
       if (uploadError) throw uploadError;
     }
 
-    const { error: insertError } = await supabaseClient
+    const { error: insertError } = await window.supabaseClient.auth.getUser();
       .from('learning_materials')
       .insert([{
         grade: grade,
