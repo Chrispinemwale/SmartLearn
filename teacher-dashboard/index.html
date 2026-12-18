@@ -165,35 +165,26 @@ small { color: #666; }
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 
+
 <script>
-
-
-const form = document.getElementById('materialForm');
-const materials = document.getElementById('materials');
 const loginForm = document.getElementById('loginForm');
 
-document.addEventListener('DOMContentLoaded', function() {
+loginForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
 
-  const loginForm = document.getElementById('loginForm');
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
 
-  if (!loginForm) {
-    console.error('Login form not found!');
+  if (!window.supabaseClient) {
+    alert('Supabase connection is missing!');
     return;
   }
 
-  loginForm.addEventListener('submit', async function(event) {
-
-    event.preventDefault();
-
-    alert('SmartLearn login system is working!');
-
-    const email = document.getElementById('loginEmail').value;
-    const password = document.getElementById('loginPassword').value;
-
+  try {
     const { data, error } =
       await window.supabaseClient.auth.signInWithPassword({
-        email,
-        password
+        email: email,
+        password: password
       });
 
     if (error) {
@@ -201,144 +192,16 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
 
-    alert('Teacher login successful!');
+    alert('Login successful!');
 
-    loginForm.reset();
-
-    await loadMaterials();
-
-  });
-
-async function loadMaterials() {
-const { data, error } = await window.supabaseClient
-    .from('learning_materials')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    console.error("SUPABASE ERROR:", error);
-alert("SUPABASE ERROR: " + error.message);
-    materials.textContent = 'Unable to load learning materials.';
-    return;
-  }
-
-  materials.innerHTML = '';
-
-  if (!data || data.length === 0) {
-    materials.textContent = 'No materials uploaded yet.';
-    return;
-  }
-data.forEach(material => {
-  const item = document.createElement('div');
-
-  item.className = 'material-card';
-
-  item.innerHTML = `
-    <h3>${material.title || 'Untitled Material'}</h3>
-    <p>${material.description || ''}</p>
-    <p>Grade: ${material.grade || 'Not specified'}</p>
-    <p>Subject: ${material.subject || 'Not specified'}</p>
-  `;
-
-  materials.appendChild(item);
-});
-}
-  data.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'material';
-
-    const heading = document.createElement('strong');
-    heading.textContent = item.title;
-
-    const details = document.createElement('p');
-    details.textContent =
-      item.grade + ' | ' + item.subject + ' | Term ' +
-      item.term + ' | ' + item.language;
-
-    div.append(heading, details);
-
-    if (item.file_path) {
-      const link = document.createElement('a');
-      const { data: fileData } = window.supabaseClient.storage
-        .from('smartlearn-materials')
-        .getPublicUrl(item.file_path);
-
-      link.href = fileData.publicUrl;
-      link.textContent = 'Open learning material';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      div.appendChild(link);
-    }
-
-    materials.appendChild(div);
-  });
-}
-
-form.addEventListener('submit', async function(event) {
-  event.preventDefault();
-
-  try {
-    const { data: authData, error: authError } =
-      await window.supabaseClient.auth.getUser();
-
-    if (authError || !authData.user) {
-      alert('Please log in as a teacher first.');
-      return;
-    }
-
-    const user = authData.user;
-    const file = document.getElementById('file').files[0];
-
-    const grade = document.getElementById('level').value;
-    const subject = document.getElementById('subject').value;
-    const term = document.getElementById('term').value;
-    const type = document.getElementById('type').value;
-    const title = document.getElementById('title').value;
-    const description = document.getElementById('description').value;
-    const language = document.getElementById('language').value;
-
-    let filePath = null;
-
-    if (file) {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      filePath = user.id + '/' + Date.now() + '-' + safeName;
-
-      const { error: uploadError } = await window.supabaseClient.auth.getUser();
-        .from('smartlearn-materials')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-    }
-
-    const { error: insertError } = await window.supabaseClient.auth.getUser();
-      .from('learning_materials')
-      .insert([{
-        grade: grade,
-        subject: subject,
-        term: term,
-        material_type: type,
-        title: title,
-        description: description,
-        language: language,
-        file_path: filePath,
-        created_by: user.id
-      }]);
-
-    if (insertError) throw insertError;
-
-    alert('Learning material uploaded successfully!');
-    form.reset();
-    await loadMaterials();
+    document.getElementById('loginMessage').textContent =
+      'Welcome to SmartLearn!';
 
   } catch (error) {
-    console.error('Upload error:', error);
-    alert('Upload failed: ' + error.message);
+    alert('Error: ' + error.message);
+    console.error(error);
   }
 });
-
-loadMaterials();
 </script>
-</script>
-
 </body>
 </html>
