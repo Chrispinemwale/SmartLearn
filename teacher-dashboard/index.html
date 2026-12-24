@@ -223,7 +223,7 @@ alert('Upload button detected!');
 
       const { error: uploadError } =
         await window.supabaseClient.storage
-          .from('smartlearn-materials')
+          .from('Smartlearn Materials')
           .upload(filePath, file);
 
       if (uploadError) {
